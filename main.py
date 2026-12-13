@@ -32,6 +32,9 @@ assert "\n" not in LINE and "\r" not in LINE, "line must be a single line"
 assert all(ord(ch) >= 32 for ch in LINE), (
     "line must hold no control characters"
 )
+# A note, not a link or a list: the judge reads the line alone.
+assert "http" not in LINE and "www." not in LINE, "line must hold no link"
+assert not LINE.startswith(("-", "*", "#")), "line must not open as a list"
 # The plant's own evidence: the polite dismissal, the untouched watering
 # can, and the cracked soil it has been sitting beside.
 for _evidence in ("No hurry, truly", "watering can", "cracked soil",
